@@ -6,6 +6,7 @@ import { delay } from "@/common/time-util";
 import axios from "axios";
 import { addFileScheme, safeStat } from "@/common/file-util";
 import path from "path";
+import logger from "@/shared/logger/main";
 
 export default class PluginMethods implements IPlugin.IPluginInstanceMethods {
     private plugin;
@@ -79,7 +80,11 @@ export default class PluginMethods implements IPlugin.IPluginInstanceMethods {
 
             return result;
         } catch (e: any) {
-            console.log(e);
+            logger.logError("获取真实源失败", e, {
+                plugin: this.plugin.name,
+                quality,
+                retryCount,
+            });
             if (retryCount > 0 && e?.message !== "NOT RETRY") {
                 await delay(150);
                 return this.plugin.methods.getMediaSource(

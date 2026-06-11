@@ -130,7 +130,7 @@ class WindowManager implements IWindowManager {
         mainWindow.loadURL(initUrl.toString()).then(voidCallback);
 
         // 3. 开发者工具
-        if (!app.isPackaged) {
+        if (!app.isPackaged && process.env.MUSICFREE_OPEN_DEVTOOLS === "1") {
             mainWindow.on("ready-to-show", () => {
                 mainWindow.webContents.openDevTools();
             });
@@ -279,7 +279,7 @@ class WindowManager implements IWindowManager {
         // and load the index.html of the app.
         lyricWindow.loadURL(LRC_WINDOW_WEBPACK_ENTRY);
 
-        if (!app.isPackaged) {
+        if (!app.isPackaged && process.env.MUSICFREE_OPEN_DEVTOOLS === "1") {
             // Open the DevTools.
             lyricWindow.webContents.openDevTools();
         }
@@ -420,7 +420,7 @@ class WindowManager implements IWindowManager {
         const initUrl = new URL(MINIMODE_WINDOW_WEBPACK_ENTRY);
         miniWindow.loadURL(initUrl.toString());
 
-        if (!app.isPackaged) {
+        if (!app.isPackaged && process.env.MUSICFREE_OPEN_DEVTOOLS === "1") {
             miniWindow.on("ready-to-show", () => {
                 // Open the DevTools.
                 miniWindow.webContents.openDevTools();

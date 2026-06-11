@@ -1,4 +1,5 @@
 import type { Configuration } from "webpack";
+import webpack from "webpack";
 import path from "path";
 
 import { rules } from "./webpack.rules";
@@ -48,7 +49,13 @@ export const rendererConfig: Configuration = {
   module: {
     rules,
   },
-  plugins,
+  plugins: [
+    new webpack.BannerPlugin({
+      banner: 'var __dirname = ""; var __filename = "";',
+      raw: true,
+    }),
+    ...plugins,
+  ],
   resolve: {
     extensions: [".js", ".ts", ".jsx", ".tsx", ".css", ".scss"],
     alias: {
